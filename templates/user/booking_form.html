@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<h2>Booking Page</h2>
+<form method="POST" action="/book" class="col-md-4">
+  <label>Station Name</label>
+  <input class="form-control mb-2" value="{{ station_name }}" name="station_name" readonly>
+  <label>City</label>
+  <input class="form-control mb-2" value="{{ city }}" name="city" readonly>
+  <label>Selected Port</label>
+  <input class="form-control mb-2" value="{{ port }}" name="port" readonly>
+  <label>Booking Date</label>
+  <input class="form-control mb-2" type="date" name="booking_date" required>
+  <label>Time From</label>
+  <input class="form-control mb-2" type="time" name="time_from" required>
+  <label>Time To</label>
+  <input class="form-control mb-2" type="time" name="time_to" required>
+  <button class="btn btn-success">Book Now</button>
+</form>
+{% endblock %}

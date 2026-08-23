@@ -1,0 +1,69 @@
+html, body { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #1f2937;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(56,189,248,0.35), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(250,204,21,0.22), transparent 40%),
+    radial-gradient(circle at 75% 80%, rgba(34,197,94,0.20), transparent 40%),
+    linear-gradient(135deg, #0f172a 0%, #16324f 55%, #0f172a 100%);
+  background-size: 200% 200%, 200% 200%, 200% 200%, 400% 400%;
+  animation: bgshift 20s ease-in-out infinite;
+  position: relative;
+  overflow-x: hidden;
+}
+@keyframes bgshift {
+  0%   { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 50%; }
+  50%  { background-position: 100% 100%, 0% 100%, 0% 0%, 100% 50%; }
+  100% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 50%; }
+}
+
+/* moving circuit-style grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.12) 1px, transparent 1px);
+  background-size: 42px 42px;
+  animation: gridmove 14s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes gridmove { from { background-position: 0 0, 0 0; } to { background-position: 42px 42px, 42px 42px; } }
+
+/* floating glow orbs (charging "energy" particles) */
+.spark-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floaty 7s ease-in-out infinite;
+}
+@keyframes floaty { 0%,100% { transform: translateY(0) scale(1); opacity:0.7; } 50% { transform: translateY(-30px) scale(1.15); opacity:1; } }
+
+.navbar {
+  background: rgba(15,23,42,0.9) !important;
+  backdrop-filter: blur(6px);
+  position: relative;
+  z-index: 3;
+}
+
+.hero-full { position: relative; z-index: 2; width: 100%; min-height: 70vh; overflow: hidden; }
+.hero-full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-text { position: absolute; top: 50%; left: 8%; transform: translateY(-50%); color: #fff; max-width: 520px; }
+
+.content-card {
+  background: rgba(255,255,255,0.94);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 2;
+  margin-bottom: 40px;
+}
+
+.navbar-brand { font-weight: bold; }

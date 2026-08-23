@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<div class="hero-full">
+  <img src="{{ url_for('static', filename='ev-hero.svg') }}" alt="EV charging illustration">
+  <div class="hero-text">
+    <h1 class="fw-bold">Find & Book EV Charging Slots</h1>
+    <p>Locate nearby charging stations and reserve a slot in advance — no more waiting in queue.</p>
+    {% if not session.get('user_type') %}
+    <a href="/register" class="btn btn-primary btn-lg">Get Started</a>
+    <a href="/login" class="btn btn-outline-light btn-lg">Login</a>
+    {% else %}
+    <a href="/user_find_your_charger" class="btn btn-primary btn-lg">Find a Charger</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block card_class %}{% endblock %}

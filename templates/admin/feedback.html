@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h2>User Feedback</h2>
+<table class="table table-bordered">
+<thead><tr><th>Name</th><th>Email</th><th>Date</th><th>Feedback</th></tr></thead>
+<tbody>
+{% for f in feedback %}
+<tr><td>{{ f.name }}</td><td>{{ f.email }}</td><td>{{ f.feedback_date }}</td><td>{{ f.feedback }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endblock %}

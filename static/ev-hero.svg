@@ -1,0 +1,135 @@
+<svg viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0f172a"/>
+    <stop offset="100%" stop-color="#1e3a5f"/>
+  </linearGradient>
+  <radialGradient id="moonglow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="moonbody" cx="35%" cy="35%" r="70%">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="100%" stop-color="#cbd5e1"/>
+  </radialGradient>
+  <linearGradient id="carbody" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#0284c7"/>
+    <stop offset="100%" stop-color="#38bdf8"/>
+  </linearGradient>
+</defs>
+<style>
+  .pulse { animation: pulse 1.6s ease-in-out infinite; transform-origin: 900px 210px; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .bar { animation: fill 2.4s ease-in-out infinite; }
+  .bar:nth-child(1) { animation-delay: 0s; }
+  .bar:nth-child(2) { animation-delay: 0.3s; }
+  .bar:nth-child(3) { animation-delay: 0.6s; }
+  @keyframes fill { 0%,60%,100% { opacity: 0.25; } 30% { opacity: 1; } }
+  .cable { stroke-dasharray: 6 6; animation: dash 1.5s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  .lane { stroke-dasharray: 30 24; }
+  
+  
+  .headlight { filter: drop-shadow(0 0 3px #fef9c3); }
+  .taillight { opacity: 0.7; }
+  .spark { animation: rise 2s ease-out infinite; }
+  @keyframes rise { 0% { opacity:0; transform: translateY(0); } 30%{opacity:1;} 100% { opacity:0; transform: translateY(-40px); } }
+</style>
+
+<rect width="1200" height="500" fill="url(#sky)"/>
+
+<!-- moon -->
+<circle cx="1080" cy="90" r="80" fill="url(#moonglow)"/>
+<circle cx="1080" cy="90" r="38" fill="url(#moonbody)"/>
+<circle cx="1068" cy="78" r="6" fill="#cbd5e1" opacity="0.5"/>
+<circle cx="1092" cy="98" r="9" fill="#cbd5e1" opacity="0.4"/>
+<circle cx="1078" cy="104" r="4" fill="#cbd5e1" opacity="0.5"/>
+<rect x="0" y="420" width="1200" height="80" fill="#111827"/>
+<line x1="0" y1="460" x2="1200" y2="460" stroke="#facc15" stroke-width="4" class="lane"/>
+
+<!-- charging station -->
+<rect x="870" y="240" width="60" height="190" rx="8" fill="#1f2937"/>
+<rect x="882" y="260" width="36" height="46" rx="4" fill="#0ea5e9"/>
+<rect x="888" y="316" width="8" height="18" class="bar" fill="#22c55e"/>
+<rect x="900" y="316" width="8" height="18" class="bar" fill="#22c55e"/>
+<rect x="912" y="316" width="8" height="18" class="bar" fill="#22c55e"/>
+<circle cx="900" cy="215" r="20" fill="#facc15" class="pulse"/>
+<text x="900" y="223" font-size="22" text-anchor="middle" fill="#1f2937" class="pulse">⚡</text>
+
+<circle class="spark" cx="880" cy="200" r="3" fill="#facc15" style="animation-delay:0s"/>
+<circle class="spark" cx="900" cy="195" r="3" fill="#38bdf8" style="animation-delay:0.6s"/>
+<circle class="spark" cx="920" cy="205" r="3" fill="#facc15" style="animation-delay:1.2s"/>
+
+<!-- cable -->
+<path d="M875 360 C 810 380, 740 358, 700 378" stroke="#0ea5e9" stroke-width="4"
+      fill="none" class="cable" stroke-linecap="round"/>
+
+<!-- side-profile sporty coupe (original silhouette) -->
+<g class="car">
+  <ellipse cx="565" cy="418" rx="200" ry="10" fill="#000" opacity="0.25"/>
+
+  <!-- body -->
+  <path d="M368 402
+           L 372 388
+           Q 378 368 400 364
+           L 452 360
+           Q 480 322 535 314
+           L 615 312
+           Q 652 313 672 328
+           L 696 352
+           Q 715 358 726 366
+           L 700 400 Z
+           M 368 402 L 700 400
+           L 700 402 L 368 402 Z"
+        fill="url(#carbody)" stroke="#0c4a6e" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- rocker / lower body accent -->
+  <path d="M372 388 L 726 366 L 726 372 L 372 394 Z" fill="#0c4a6e" opacity="0.35"/>
+
+  <!-- cabin glass -->
+  <path d="M462 360 Q 486 328 532 320 L 604 318 Q 636 319 654 331 L 668 352 L 462 360 Z"
+        fill="#0c1e3a"/>
+  <path d="M470 356 Q 490 332 528 326 L 566 325 L 566 353 Z" fill="#bae6fd" opacity="0.85"/>
+  <path d="M574 325 L 610 324 Q 634 325 648 335 L 656 350 L 574 353 Z" fill="#bae6fd" opacity="0.6"/>
+
+  <!-- door line + handle + mirror -->
+  <line x1="571" y1="350" x2="566" y2="400" stroke="#0c4a6e" stroke-width="2"/>
+  <path d="M470 336 L 480 330 L 486 338 L 476 344 Z" fill="#0c4a6e"/>
+
+  <!-- rear spoiler -->
+  <rect x="690" y="342" width="8" height="26" fill="#0c4a6e"/>
+  <rect x="684" y="336" width="20" height="7" rx="2" fill="#0c4a6e"/>
+
+  <!-- headlight (front, left side) -->
+  <ellipse class="headlight" cx="378" cy="376" rx="10" ry="6" fill="#fef9c3"/>
+  <!-- taillight (rear, right side) -->
+  <ellipse class="taillight" cx="716" cy="372" rx="8" ry="10" fill="#f87171"/>
+
+  <!-- wheels with spokes -->
+  <g class="wheel" transform="translate(448 402)">
+    <circle r="27" fill="#111827"/>
+    <circle r="13" fill="#9ca3af"/>
+    <g stroke="#4b5563" stroke-width="3">
+      <line x1="0" y1="0" x2="0" y2="-13"/>
+      <line x1="0" y1="0" x2="12" y2="4"/>
+      <line x1="0" y1="0" x2="-12" y2="4"/>
+      <line x1="0" y1="0" x2="7" y2="11"/>
+      <line x1="0" y1="0" x2="-7" y2="11"/>
+    </g>
+  </g>
+  <g class="wheel" transform="translate(650 402)">
+    <circle r="27" fill="#111827"/>
+    <circle r="13" fill="#9ca3af"/>
+    <g stroke="#4b5563" stroke-width="3">
+      <line x1="0" y1="0" x2="0" y2="-13"/>
+      <line x1="0" y1="0" x2="12" y2="4"/>
+      <line x1="0" y1="0" x2="-12" y2="4"/>
+      <line x1="0" y1="0" x2="7" y2="11"/>
+      <line x1="0" y1="0" x2="-7" y2="11"/>
+    </g>
+  </g>
+</g>
+
+<text x="60" y="90" font-size="34" fill="#f8fafc" font-family="sans-serif" font-weight="bold">Charge smarter. Drive further.</text>
+<text x="60" y="130" font-size="18" fill="#93c5fd" font-family="sans-serif">Live station status, updated in real time</text>
+</svg>

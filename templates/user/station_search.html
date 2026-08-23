@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<h2>EV Charging Stations</h2>
+<p>City: <strong>{{ city }}</strong> | Charger Type: <strong>{{ charger_type }}</strong></p>
+<table class="table table-bordered">
+<thead><tr><th>Station</th><th>Address</th><th>Available Ports</th><th>Book</th></tr></thead>
+<tbody>
+{% for s in data %}
+<tr>
+  <td>{{ s.station_name }}</td>
+  <td>{{ s.address }}</td>
+  <td>
+    <form action="/booking-form" method="GET" class="d-flex gap-2">
+      <input type="hidden" name="station_name" value="{{ s.station_name }}">
+      <input type="hidden" name="city" value="{{ s.city }}">
+      <select name="port" class="form-select form-select-sm">
+        {% for p in s.available_ports.split(',') %}<option value="{{ p }}">{{ p }}</option>{% endfor %}
+      </select>
+  </td>
+  <td><button class="btn btn-sm btn-success">Book Now</button></form></td>
+</tr>
+{% else %}
+<tr><td colspan="4">No stations found for this city / charger type.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

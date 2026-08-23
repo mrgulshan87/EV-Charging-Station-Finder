@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<h2>Find Your Charge Point</h2>
+<form method="POST" class="col-md-4">
+  <label>Select a city</label>
+  <select class="form-select mb-2" name="city" required>
+    <option value="">--Select a city--</option>
+    {% for c in cities %}<option value="{{ c.city }}">{{ c.city }}</option>{% endfor %}
+  </select>
+  <label>Select Charger Type</label>
+  <select class="form-select mb-2" name="charger_type" required>
+    <option value="">--Select--</option>
+    {% for t in types %}<option value="{{ t.charger_type }}">{{ t.charger_type }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-success">Search</button>
+</form>
+{% endblock %}

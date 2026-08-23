@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h2>My Profile</h2>
+<form method="POST" class="col-md-4">
+  <input class="form-control mb-2" name="first_name" placeholder="First Name" value="{{ profile.first_name if profile else '' }}" required>
+  <input class="form-control mb-2" name="last_name" placeholder="Last Name" value="{{ profile.last_name if profile else '' }}" required>
+  <input class="form-control mb-2" name="email" type="email" placeholder="Email" value="{{ profile.email if profile else '' }}" required>
+  <input class="form-control mb-2" name="phone_no" placeholder="Phone" value="{{ profile.phone_no if profile else '' }}">
+  <textarea class="form-control mb-2" name="address" placeholder="Address">{{ profile.address if profile else '' }}</textarea>
+  <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}

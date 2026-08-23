@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h2>Contact Us</h2>
+<form method="POST" class="col-md-5">
+  <input class="form-control mb-2" name="name" placeholder="Name" required>
+  <input class="form-control mb-2" name="email" type="email" placeholder="Email" required>
+  <textarea class="form-control mb-2" name="feedback" placeholder="Your feedback" required></textarea>
+  <button class="btn btn-primary">Send</button>
+</form>
+{% endblock %}
